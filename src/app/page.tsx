@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Link from "next/link";
 import {
   LayoutDashboard,
   TrendingUp,
@@ -156,6 +155,29 @@ const NAV_GROUPS: {
 export default function BiznivaApp() {
   const [activeNav, setActiveNav] = useState<NavSection>("dashboard");
   const [tabReady, setTabReady] = useState(false);
+  // Auth gate: unauthenticated visitors are sent to the login page.
+  const [authed, setAuthed] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    try {
+      if (localStorage.getItem("bizniva_authed") === "1") {
+        setAuthed(true);
+      } else {
+        setAuthed(false);
+        window.location.replace("/login");
+      }
+    } catch {
+      setAuthed(false);
+      window.location.replace("/login");
+    }
+  }, []);
+
+  const handleSignOut = () => {
+    try {
+      localStorage.removeItem("bizniva_authed");
+    } catch {}
+    window.location.href = "/login";
+  };
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -464,8 +486,22 @@ export default function BiznivaApp() {
     notify(`Reorder PO draft ${po.poNo} created`);
   };
 
+  // While verifying auth (or redirecting an unauthenticated visitor), show a
+  // minimal splash instead of flashing the dashboard.
+  if (authed !== true) {
+    return (
+      <div className="h-screen flex flex-col items-center justify-center gap-4 bg-slate-50 text-slate-900">
+        <BiznivaLogo size="lg" />
+        <div className="h-1 w-40 overflow-hidden rounded-full bg-slate-200">
+          <div className="h-full w-1/2 animate-pulse rounded-full bg-indigo-600" />
+        </div>
+        <p className="text-xs font-semibold text-slate-400">Checking your session…</p>
+      </div>
+    );
+  }
+
   return (
-    <div className="h-screen overflow-hidden flex bg-slate-50 text-slate-900">
+    <div className="h-[100dvh] overflow-hidden flex bg-slate-50 text-slate-900">
       {mobileMenuOpen && (
         <div
           onClick={() => setMobileMenuOpen(false)}
@@ -610,37 +646,38 @@ export default function BiznivaApp() {
       </aside>
 
       {/* Main Workspace */}
-      <div className="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
-        <header className="shrink-0 z-20 h-16 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 sm:px-5 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-3 min-w-0">
+      <div className="flex-1 flex flex-col min-w-0 h-[100dvh] overflow-hidden">
+        <header className="shrink-0 z-20 h-14 sm:h-16 bg-white/95 backdrop-blur-md border-b border-slate-200 px-3 sm:px-5 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
               onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden rounded-lg p-2 text-slate-600 hover:bg-slate-100"
+              className="lg:hidden rounded-lg p-1.5 sm:p-2 text-slate-600 hover:bg-slate-100 shrink-0"
+              aria-label="Open menu"
             >
               <Menu className="h-5 w-5" />
             </button>
-            <div className="hidden md:flex items-center gap-2 text-xs text-slate-500 truncate">
-              <span className="font-bold text-slate-900">
+            <div className="flex items-center gap-2 text-xs text-slate-500 min-w-0 truncate">
+              <span className="font-bold text-slate-900 truncate">
                 {NAV_GROUPS.flatMap((g) => g.items).find(
                   (i) => i.id === activeNav
                 )?.label}
               </span>
-              <span>•</span>
-              <span className="font-mono text-[11px] text-slate-400">
+              <span className="hidden md:inline">•</span>
+              <span className="hidden md:inline font-mono text-[11px] text-slate-400">
                 {activeBusiness.gstin}
               </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               onClick={() => setCmdOpen(true)}
-              className="hidden sm:inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-slate-500 hover:bg-slate-100 transition cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-2 sm:px-3 sm:py-1.5 text-xs text-slate-500 hover:bg-slate-100 transition cursor-pointer"
               title="Quick Jump (Ctrl+K)"
             >
               <Search className="h-3.5 w-3.5 text-slate-400" />
-              <span>Quick Jump...</span>
-              <kbd className="rounded bg-white px-1.5 py-0.5 text-[10px] font-mono text-slate-400 border border-slate-200">
+              <span className="hidden sm:inline">Quick Jump...</span>
+              <kbd className="hidden md:inline rounded bg-white px-1.5 py-0.5 text-[10px] font-mono text-slate-400 border border-slate-200">
                 Ctrl+K
               </kbd>
             </button>
@@ -677,7 +714,7 @@ export default function BiznivaApp() {
 
             <button
               onClick={() => setMobilePreviewOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition cursor-pointer"
+              className="hidden md:inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition cursor-pointer"
               title="Mobile App Preview"
             >
               <Smartphone className="h-3.5 w-3.5 text-indigo-600" />
@@ -687,10 +724,11 @@ export default function BiznivaApp() {
             {canUseAi && (
               <button
                 onClick={() => setAiDrawerOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-2.5 py-1.5 text-xs font-bold text-indigo-700 hover:bg-indigo-100 transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 p-2 sm:px-2.5 sm:py-1.5 text-xs font-bold text-indigo-700 hover:bg-indigo-100 transition cursor-pointer"
+                title="Ask AI"
               >
                 <Sparkles className="h-3.5 w-3.5 text-indigo-600" />
-                <span>Ask AI</span>
+                <span className="hidden sm:inline">Ask AI</span>
               </button>
             )}
 
@@ -765,12 +803,15 @@ export default function BiznivaApp() {
                   >
                     <RotateCcw className="h-4 w-4 text-amber-600" /> Reset Demo Data
                   </button>
-                  <Link
-                    href="/login"
-                    className="w-full flex items-center gap-2 rounded-xl px-3 py-2 font-semibold text-rose-600 hover:bg-rose-50"
+                  <button
+                    onClick={() => {
+                      setAvatarMenuOpen(false);
+                      handleSignOut();
+                    }}
+                    className="w-full flex items-center gap-2 rounded-xl px-3 py-2 font-semibold text-rose-600 hover:bg-rose-50 cursor-pointer"
                   >
                     <LogOut className="h-4 w-4" /> Sign Out / Login
-                  </Link>
+                  </button>
                 </div>
               )}
             </div>

@@ -76,6 +76,21 @@ const ADMIN_NAV = ADMIN_NAV_GROUPS.flatMap((g) => g.items);
 export default function SuperAdminPage() {
   const [superAdminTab, setSuperAdminTab] = useState<AdminTab>("tenants");
   const [tabReady, setTabReady] = useState(false);
+  const [authed, setAuthed] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    try {
+      if (localStorage.getItem("bizniva_authed") === "1") {
+        setAuthed(true);
+      } else {
+        setAuthed(false);
+        window.location.replace("/login");
+      }
+    } catch {
+      setAuthed(false);
+      window.location.replace("/login");
+    }
+  }, []);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -95,6 +110,13 @@ export default function SuperAdminPage() {
     setSuperAdminTab(t);
     localStorage.setItem("bizniva_admin_tab", t);
     window.history.replaceState(null, "", `?tab=${t}`);
+  };
+
+  const handleSignOut = () => {
+    try {
+      localStorage.removeItem("bizniva_authed");
+    } catch {}
+    window.location.href = "/login";
   };
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [quickJumpOpen, setQuickJumpOpen] = useState(false);
@@ -118,8 +140,20 @@ export default function SuperAdminPage() {
     setTimeout(() => setToast((cur) => (cur === msg ? null : cur)), 3200);
   };
 
+  if (authed !== true) {
+    return (
+      <div className="h-screen flex flex-col items-center justify-center gap-4 bg-slate-50 text-slate-900">
+        <BiznivaLogo size="lg" />
+        <div className="h-1 w-40 overflow-hidden rounded-full bg-slate-200">
+          <div className="h-full w-1/2 animate-pulse rounded-full bg-indigo-600" />
+        </div>
+        <p className="text-xs font-semibold text-slate-400">Checking your session…</p>
+      </div>
+    );
+  }
+
   return (
-    <div className="h-screen overflow-hidden flex bg-slate-50 text-slate-900">
+    <div className="h-[100dvh] overflow-hidden flex bg-slate-50 text-slate-900">
       {mobileMenuOpen && (
         <div
           onClick={() => setMobileMenuOpen(false)}
@@ -207,47 +241,49 @@ export default function SuperAdminPage() {
               Tenant Isolation & Audit Guard active
             </p>
           </div>
-          <Link
-            href="/login"
-            className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+          <button
+            onClick={handleSignOut}
+            className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
           >
             <LogOut className="h-3.5 w-3.5" /> Sign Out
-          </Link>
+          </button>
         </div>
       </aside>
 
       {/* Main Super Admin Content */}
-      <div className="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
-        <header className="shrink-0 z-20 h-16 bg-white/90 backdrop-blur-md border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
+      <div className="flex-1 flex flex-col min-w-0 h-[100dvh] overflow-hidden">
+        <header className="shrink-0 z-20 h-14 sm:h-16 bg-white/90 backdrop-blur-md border-b border-slate-200 px-3 sm:px-6 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
               onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden rounded-lg p-2 text-slate-600 hover:bg-slate-100"
+              className="lg:hidden rounded-lg p-1.5 sm:p-2 text-slate-600 hover:bg-slate-100 shrink-0"
+              aria-label="Open menu"
             >
               <Menu className="h-5 w-5" />
             </button>
-            <div className="flex items-center gap-2 text-xs text-slate-500">
-              <span className="font-bold text-slate-900">
+            <div className="flex items-center gap-2 text-xs text-slate-500 min-w-0 truncate">
+              <span className="font-bold text-slate-900 truncate">
                 {ADMIN_NAV.find((n) => n.id === superAdminTab)?.label}
               </span>
-              <span>•</span>
-              <span className="font-mono text-[11px] text-slate-400">
+              <span className="hidden md:inline">•</span>
+              <span className="hidden md:inline font-mono text-[11px] text-slate-400">
                 Platform Owner
               </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <button
               onClick={() => {
                 setQuickJumpQuery("");
                 setQuickJumpOpen(true);
               }}
-              className="hidden sm:inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-slate-500 hover:bg-white hover:border-slate-300 cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-2 sm:px-3 sm:py-1.5 text-xs text-slate-500 hover:bg-white hover:border-slate-300 cursor-pointer"
+              title="Quick Jump (Ctrl+K)"
             >
               <Search className="h-3.5 w-3.5 text-slate-400" />
-              <span>Quick Jump...</span>
-              <kbd className="rounded bg-white border border-slate-200 px-1.5 py-0.5 text-[10px] font-mono text-slate-500">
+              <span className="hidden sm:inline">Quick Jump...</span>
+              <kbd className="hidden md:inline rounded bg-white border border-slate-200 px-1.5 py-0.5 text-[10px] font-mono text-slate-500">
                 Ctrl+K
               </kbd>
             </button>
@@ -262,13 +298,14 @@ export default function SuperAdminPage() {
               <ExternalLink className="h-3.5 w-3.5" />
               <span>Business OS</span>
             </Link>
-            <Link
-              href="/login"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+            <button
+              onClick={handleSignOut}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white p-2 sm:px-3 sm:py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
+              title="Logout"
             >
               <LogOut className="h-3.5 w-3.5 text-slate-500" />
-              <span>Logout</span>
-            </Link>
+              <span className="hidden sm:inline">Logout</span>
+            </button>
             <div className="h-8 w-8 rounded-full bg-slate-900 text-emerald-400 text-xs font-bold flex items-center justify-center">
               SA
             </div>

@@ -688,7 +688,7 @@ export function SuperAdminView({
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-slate-200 bg-white shadow-2xs overflow-hidden">
+              <div className="rounded-2xl border border-slate-200 bg-white shadow-2xs overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead className="bg-slate-50 text-slate-500 font-semibold border-b border-slate-200">
                     <tr>
@@ -924,7 +924,7 @@ export function SuperAdminView({
               <Plus className="h-4 w-4" /> Add Webhook Endpoint
             </button>
           </div>
-          <div className="rounded-2xl border border-slate-200 bg-white shadow-2xs overflow-hidden">
+          <div className="rounded-2xl border border-slate-200 bg-white shadow-2xs overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead className="bg-slate-50 text-slate-500 font-semibold border-b border-slate-200">
                 <tr>
@@ -1214,8 +1214,8 @@ export function SuperAdminView({
           </div>
 
           {/* SaaS Subscription Invoices */}
-          <div className="rounded-2xl border border-slate-200 bg-white shadow-2xs overflow-hidden">
-            <div className="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+          <div className="rounded-2xl border border-slate-200 bg-white shadow-2xs overflow-x-auto">
+            <div className="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between gap-2">
               <h3 className="text-sm font-bold text-slate-900">SaaS Subscription Invoices</h3>
               <button
                 onClick={() => {
@@ -1226,7 +1226,7 @@ export function SuperAdminView({
                   );
                   onNotify("Exported SaaS Billing CSV");
                 }}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer shrink-0"
               >
                 <Download className="h-3.5 w-3.5" /> Export Billing CSV
               </button>
@@ -1647,7 +1647,7 @@ export function SuperAdminView({
             })}
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white shadow-2xs overflow-hidden">
+          <div className="rounded-2xl border border-slate-200 bg-white shadow-2xs overflow-x-auto">
             <div className="px-5 py-3.5 border-b border-slate-100">
               <h3 className="text-sm font-bold text-slate-900">Automation Execution History</h3>
             </div>
@@ -1697,7 +1697,7 @@ export function SuperAdminView({
               <Plus className="h-4 w-4" /> Create Support Ticket
             </button>
           </div>
-          <div className="rounded-2xl border border-slate-200 bg-white shadow-2xs overflow-hidden">
+          <div className="rounded-2xl border border-slate-200 bg-white shadow-2xs overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead className="bg-slate-50 text-slate-500 font-semibold border-b border-slate-200">
                 <tr>
@@ -1862,7 +1862,7 @@ export function SuperAdminView({
             </button>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white shadow-2xs overflow-hidden">
+          <div className="rounded-2xl border border-slate-200 bg-white shadow-2xs overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead className="bg-slate-50 text-slate-500 font-semibold border-b border-slate-200">
                 <tr>

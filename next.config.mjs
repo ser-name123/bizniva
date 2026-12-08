@@ -3,7 +3,7 @@
 // so dev runs via start-local.ps1 with a dedicated dist dir). On Vercel/CI the
 // native toolchain works and the platform expects the default ".next".
 const nextConfig = {
-  distDir: process.env.VERCEL ? ".next" : ".next-live",
+  distDir: process.env.VERCEL ? ".next" : ".next-run",
 };
 
 export default nextConfig;

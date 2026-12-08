@@ -36,11 +36,19 @@ export default function LoginPage() {
 
   const targetUrl = portalType === "superadmin" ? "/admin" : "/";
 
+  const markAuthed = () => {
+    try {
+      localStorage.setItem("bizniva_authed", "1");
+      localStorage.setItem("bizniva_portal", portalType);
+    } catch {}
+  };
+
   const handleOAuth = (provider: "Google" | "Microsoft") => {
     setOauthStatus(
       `Authenticating ${portalType === "superadmin" ? "Super Admin" : "Business"} via ${provider}...`
     );
     setTimeout(() => {
+      markAuthed();
       router.push(targetUrl);
     }, 650);
   };
@@ -52,6 +60,7 @@ export default function LoginPage() {
 
   const handleLoginSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    markAuthed();
     router.push(targetUrl);
   };
 

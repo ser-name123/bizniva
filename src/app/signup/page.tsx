@@ -90,6 +90,10 @@ export default function SignupPage() {
 
   const handleComplete = (e: React.FormEvent) => {
     e.preventDefault();
+    try {
+      localStorage.setItem("bizniva_authed", "1");
+      localStorage.setItem("bizniva_portal", "business");
+    } catch {}
     router.push("/");
   };
 

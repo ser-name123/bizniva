@@ -357,7 +357,7 @@ export function PurchasesView({
       )}
 
       {poTab === "invoices" && (
-        <div className="rounded-2xl border border-slate-200 bg-white shadow-2xs overflow-hidden">
+        <div className="rounded-2xl border border-slate-200 bg-white shadow-2xs overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="bg-slate-50 text-slate-500 font-semibold border-b border-slate-200">
               <tr>
@@ -386,7 +386,7 @@ export function PurchasesView({
       )}
 
       {poTab === "returns" && (
-        <div className="rounded-2xl border border-slate-200 bg-white shadow-2xs overflow-hidden">
+        <div className="rounded-2xl border border-slate-200 bg-white shadow-2xs overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="bg-slate-50 text-slate-500 font-semibold border-b border-slate-200">
               <tr>
@@ -413,7 +413,7 @@ export function PurchasesView({
       )}
 
       {poTab === "price-history" && (
-        <div className="rounded-2xl border border-slate-200 bg-white shadow-2xs overflow-hidden">
+        <div className="rounded-2xl border border-slate-200 bg-white shadow-2xs overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="bg-slate-50 text-slate-500 font-semibold border-b border-slate-200">
               <tr>
@@ -2685,7 +2685,7 @@ export function ReportsView({
               </button>
             </div>
             <div className="p-6 space-y-4">
-              <div className="rounded-xl border border-slate-200 overflow-hidden">
+              <div className="rounded-xl border border-slate-200 overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead className="bg-slate-50 text-slate-500 font-semibold border-b border-slate-200">
                     <tr>
@@ -3164,7 +3164,7 @@ export function AutomationsView({
           ))}
         </div>
       ) : (
-        <div className="rounded-2xl border border-slate-200 bg-white shadow-2xs overflow-hidden">
+        <div className="rounded-2xl border border-slate-200 bg-white shadow-2xs overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="bg-slate-50 text-slate-500 font-semibold border-b border-slate-200">
               <tr>
