@@ -1,0 +1,22 @@
+<svg width="200" height="48" viewBox="0 0 200 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="biznivaGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+    <linearGradient id="biznivaSpark" x1="26" y1="8" x2="40" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+  </defs>
+  <!-- Rounded Squircle Mark -->
+  <rect x="2" y="4" width="40" height="40" rx="11" fill="url(#biznivaGrad)" />
+  <!-- Geometric B + Growth Bars -->
+  <path d="M13 14.5H22.5C25.5376 14.5 28 16.7386 28 19.5C28 21.312 26.9391 22.8986 25.35 23.7262C27.2693 24.4793 28.6 26.2569 28.6 28.35C28.6 31.1943 26.15 33.5 23.1 33.5H13V14.5ZM17.2 22H21.8C23.015 22 24 21.1046 24 20C24 18.8954 23.015 18 21.8 18H17.2V22ZM17.2 30H22.3C23.6255 30 24.7 29.0598 24.7 27.9C24.7 26.7402 23.6255 25.8 22.3 25.8H17.2V30Z" fill="#FFFFFF" />
+  <!-- AI Spark Accent -->
+  <path d="M33.5 9.5L34.7 12.8L38 14L34.7 15.2L33.5 18.5L32.3 15.2L29 14L32.3 12.8L33.5 9.5Z" fill="url(#biznivaSpark)" />
+  <!-- Wordmark -->
+  <text x="54" y="31" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="25" font-weight="800" letter-spacing="-0.6">Bizniva</text>
+  <!-- Subtle AI Badge Dot -->
+  <circle cx="152" cy="14" r="3" fill="#10B981" />
+</svg>
